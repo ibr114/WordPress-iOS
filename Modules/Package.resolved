@@ -1,5 +1,5 @@
 {
-  "originHash" : "592e79b41dba5d3294d9cf4d7d0c1779909fb88094a586af8416e8dce2ab4011",
+  "originHash" : "2cc16bc1ea6ce8b477acc310d2fb40035d6bfdd6af9152b91b29e866352133c3",
   "pins" : [
     {
       "identity" : "automattic-tracks-ios",
@@ -82,15 +82,6 @@
       }
     },
     {
-      "identity" : "fsinteractivemap",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/wordpress-mobile/FSInteractiveMap",
-      "state" : {
-        "revision" : "3a05cd433c4f6bfe66f09253459cef2be058b3ec",
-        "version" : "0.3.0"
-      }
-    },
-    {
       "identity" : "gifu",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/kaishin/Gifu",
@@ -122,8 +113,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/wordpress-mobile/GutenbergKit",
       "state" : {
-        "revision" : "0b9e362245ce96948ca4902e0dfdfb4183473969",
-        "version" : "0.20.0-alpha.1"
+        "revision" : "8821edfa0de813782f5595629185baedb9e3a1f9",
+        "version" : "0.20.1"
       }
     },
     {
@@ -327,8 +318,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/automattic/wordpress-rs",
       "state" : {
-        "revision" : "68a8ab594578f2b3e058460e5a944176af20399b",
-        "version" : "0.9.1"
+        "revision" : "9bce9f96372db4b6b0c8e7b2ef4713026cfe2fb5",
+        "version" : "0.11.1"
       }
     },
     {

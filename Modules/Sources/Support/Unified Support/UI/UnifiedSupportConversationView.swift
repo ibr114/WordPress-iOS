@@ -62,10 +62,13 @@ struct UnifiedSupportConversationView: View {
                 FullScreenProgressView(UnifiedSupportLocalization.loadingConversation)
             }
         }
+        // Outside the progress view, so the disclosure is already there while the conversation loads.
+        .safeAreaInset(edge: .top) { disclosure }
         .unifiedSupportNotice($viewModel.notice)
         // A ticket's subject scrolls away with the conversation, so the bar picks it up once it's gone.
-        // Showing it in both places at once would just say the same thing twice.
-        .navigationTitle(isTitleVisible ? "" : viewModel.title)
+        // Showing it in both places at once would just say the same thing twice, and leaving the bar empty
+        // until then gives the screen no name at all.
+        .navigationTitle(navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .unifiedSupportAutoRefresh(every: .seconds(60)) {
             await viewModel.refreshSilently()
@@ -91,12 +94,30 @@ struct UnifiedSupportConversationView: View {
         }
     }
 
+    /// The subject once it has scrolled out of the conversation, and the name of the screen until then. A chat
+    /// with the AI Assistant has no subject of its own, so it keeps the screen's name throughout.
+    private var navigationTitle: String {
+        isTitleVisible || viewModel.title.isEmpty
+            ? UnifiedSupportLocalization.conversationTitle
+            : viewModel.title
+    }
+
     @ViewBuilder
     private var content: some View {
         if viewModel.isBot {
             UnifiedSupportChatContentView(viewModel: viewModel)
         } else {
             UnifiedSupportTicketContentView(viewModel: viewModel, isTitleVisible: $isTitleVisible)
+        }
+    }
+
+    /// Taken out of the conversation and given to the screen, so the disclosure is read before the first reply and
+    /// stays in place as the messages scroll under it. A ticket is answered by a Happiness Engineer rather than by
+    /// the AI, so it doesn't carry the line.
+    @ViewBuilder
+    private var disclosure: some View {
+        if viewModel.isBot {
+            AISupportDisclosureView()
         }
     }
 

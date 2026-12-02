@@ -54,7 +54,6 @@ let package = Package(
         .package(url: "https://github.com/automattic/SVProgressHUD", branch: "master"),
 
         .package(url: "https://github.com/weichsel/ZIPFoundation", from: "0.9.19"),
-        .package(url: "https://github.com/wordpress-mobile/FSInteractiveMap", from: "0.3.0"),
         .package(url: "https://github.com/wordpress-mobile/MediaEditor-iOS", from: "1.3.0"),
         .package(url: "https://github.com/wordpress-mobile/NSObject-SafeExpectations", from: "0.0.6"),
         .package(url: "https://github.com/wordpress-mobile/wpxmlrpc", from: "0.9.0"),
@@ -63,10 +62,10 @@ let package = Package(
             revision: "b34794c9a3f32312e1593d4a3d120572afa0d010"
         ),
         .package(url: "https://github.com/zendesk/support_sdk_ios", from: "8.0.3"),
-        .package(url: "https://github.com/wordpress-mobile/GutenbergKit", from: "0.20.0-alpha.1"),
+        .package(url: "https://github.com/wordpress-mobile/GutenbergKit", from: "0.20.1"),
         .package(
             url: "https://github.com/automattic/wordpress-rs",
-            exact: "0.9.1"
+            exact: "0.11.1"
         ),
         .package(
             url: "https://github.com/Automattic/color-studio",
@@ -80,7 +79,8 @@ let package = Package(
             name: "AsyncImageKit",
             dependencies: [
                 .product(name: "Collections", package: "swift-collections"),
-                .product(name: "Gifu", package: "Gifu")
+                .product(name: "Gifu", package: "Gifu"),
+                .product(name: "Logging", package: "swift-log")
             ]
         ),
         .target(
@@ -154,7 +154,8 @@ let package = Package(
                 "WordPressUI",
                 "WordPressCore",
                 .product(name: "WordPressAPI", package: "wordpress-rs"),
-                .product(name: "Logging", package: "swift-log")
+                .product(name: "Logging", package: "swift-log"),
+                .product(name: "Collections", package: "swift-collections")
             ]
         ),
         .testTarget(
@@ -200,7 +201,8 @@ let package = Package(
                 //  "_OBJC_CLASS_$_DDLog", referenced from:
                 //       in SharedCoreDataStack.o
                 .product(name: "CocoaLumberjack", package: "CocoaLumberjack"),
-                .product(name: "CocoaLumberjackSwift", package: "CocoaLumberjack")
+                .product(name: "CocoaLumberjackSwift", package: "CocoaLumberjack"),
+                .product(name: "Logging", package: "swift-log")
             ],
             resources: [.process("Resources/Extensions.xcdatamodeld")]
         ),
@@ -346,7 +348,8 @@ let package = Package(
                 .product(name: "CocoaLumberjackSwift", package: "CocoaLumberjack"),
                 .product(name: "Gravatar", package: "Gravatar-SDK-iOS"),
                 .product(name: "NSURL-IDN", package: "NSURL-IDN"),
-                .product(name: "WordPressAPI", package: "wordpress-rs")
+                .product(name: "WordPressAPI", package: "wordpress-rs"),
+                .product(name: "Logging", package: "swift-log")
             ],
             resources: [.process("Resources")],
             swiftSettings: [
@@ -516,7 +519,8 @@ enum XcodeSupport {
             .product(name: "SVProgressHUD", package: "SVProgressHUD"),
             .product(name: "ZIPFoundation", package: "ZIPFoundation"),
             .product(name: "Aztec", package: "AztecEditor-iOS"),
-            .product(name: "WordPressEditor", package: "AztecEditor-iOS")
+            .product(name: "WordPressEditor", package: "AztecEditor-iOS"),
+            .product(name: "Logging", package: "swift-log")
         ]
 
         let testDependencies: [Target.Dependency] = [
@@ -558,7 +562,6 @@ enum XcodeSupport {
             .product(name: "CocoaLumberjackSwiftLogBackend", package: "CocoaLumberjack"),
             .product(name: "DGCharts", package: "Charts"),
             .product(name: "Down", package: "Down"),
-            .product(name: "FSInteractiveMap", package: "FSInteractiveMap"),
             .product(name: "Gifu", package: "Gifu"),
             .product(name: "Gravatar", package: "Gravatar-SDK-iOS"),
             .product(name: "GravatarUI", package: "Gravatar-SDK-iOS"),
@@ -651,7 +654,8 @@ enum XcodeSupport {
                     //  "_OBJC_CLASS_$_DDLog", referenced from:
                     //       in AppExtensionsService.o
                     .product(name: "CocoaLumberjack", package: "CocoaLumberjack"),
-                    .product(name: "CocoaLumberjackSwift", package: "CocoaLumberjack")
+                    .product(name: "CocoaLumberjackSwift", package: "CocoaLumberjack"),
+                    .product(name: "Logging", package: "swift-log")
                 ]
             )
         ]
